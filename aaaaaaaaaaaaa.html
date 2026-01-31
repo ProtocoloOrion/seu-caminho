@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<title>ARQ ▓ TENTAÇÃO</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #050008;
+    color: #f3caff;
+     font-family: "JetBrains Mono", "Fira Code", "Source Code Pro", monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  #terminal {
+    width: 800px;
+    max-width: 90%;
+    padding: 25px;
+    border: 2px solid #ff3ec828;
+    box-shadow: 0 0 40px #9b2cff;
+    background: radial-gradient(circle at top, #140018, #050008);
+  }
+
+ #texto {
+  letter-spacing: 0.6px;
+  text-shadow:
+    0 0 4px #ff3ec9,
+    0 0 8px #7f00ff;
+}
+
+
+  #entrada {
+    margin-top: 15px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #ff3ec9;
+    color: #ff9cff;
+    font-family: monospace;
+    font-size: 16px;
+    padding: 8px 0;
+    outline: none;
+    display: none;
+  }
+
+  #entrada::placeholder {
+    color: #7a4a85;
+  }
+
+  #opcoes {
+  margin-top: 20px;
+  display: none;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  justify-content: center; /* <<< ISSO centraliza */
+}
+
+
+  button {
+    background: transparent;
+    border: 1px solid #ff3ec9;
+    color: #ff9cff;
+    padding: 6px 16px;
+    font-family: monospace;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    background: #ff3ec9;
+    color: #050008;
+  }
+  @keyframes flicker {
+  0%   { opacity: 1; }
+  5%   { opacity: 0.6; }
+  10%  { opacity: 1; }
+  15%  { opacity: 0.8; }
+  20%  { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+#opcoes button {
+  animation: flicker 1.8s infinite;
+  animation-delay: calc(var(--i) * 0.3s);
+}
+
+@keyframes break-glitch {
+  0%   { opacity: 1; transform: translate(0, 0); }
+  20%  { opacity: 0.6; transform: translate(-2px, 1px); }
+  40%  { opacity: 0.8; transform: translate(2px, -1px); }
+  60%  { opacity: 0.4; transform: translate(-1px, 2px); }
+  80%  { opacity: 0.2; transform: translate(1px, -2px); }
+  100% { opacity: 0; transform: scale(0.9); }
+}
+
+.quebrando {
+  animation: break-glitch 0.6s forwards;
+  pointer-events: none;
+}
+
+.escolhida {
+  border-color: #ff3ec9;
+  box-shadow: 0 0 12px #ff3ec9;
+}
+
+@keyframes corrupt {
+  0%   { opacity: 1; }
+  30%  { opacity: 0.8; }
+  60%  { opacity: 0.4; }
+  100% { opacity: 0; }
+}
+
+.corrompendo {
+  animation: corrupt 1s forwards;
+  pointer-events: none;
+  color: #ff3ec9;
+  text-shadow: 0 0 6px #9b2cff;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div id="terminal">
+  <div id="texto"></div>
+  <input id="entrada" placeholder="digite sua resposta e pressione ENTER">
+  <div id="opcoes"></div>
+</div>
+
+<script>
+const FINAL = 
+`parabéns marcado.
+sua escolha será lembrada.
+
+a tentação consome
+a tentação guia`;
+
+const fluxo = {
+  inicio: {
+    texto: "quem é você?",
+  },
+
+  ramon: {
+    texto:
+`olá ramon, marrom, ou qualquer um dos seus mil nomes, haha, bem vindo, mas saiba, aqui, é o inicio do fim, não um momento feliz, mas sim, o momento de voce decididr, quem você escolhe?? quem vivera com sua marca? quem ira presenciar o caminho que ainda não foi descoberto??`,
+    opcoes: ["derek graves", "kael", "raviel"]
+  },
+   elly: {
+    texto:
+`olá elly, cabeçuda, ou qualquer um dos seus mil nomes, haha, bem vindo, mas saiba, aqui, é o inicio do fim, não um momento feliz, mas sim, o momento de voce decididr, quem você escolhe?? quem vivera com sua marca? quem ira presenciar o caminho que ainda não foi descoberto??`,
+    opcoes: ["lydia"]
+  },
+  toad: {
+    texto: `olá toad, pedro, ou qualquer um dos seus mil nomes, haha, bem vindo, mas saiba, aqui, é o inicio do fim, não um momento feliz, mas sim, o momento de voce decididr, quem você escolhe?? quem vivera com sua marca? quem ira presenciar o caminho que ainda não foi descoberto??`,
+    opcoes: [`lois`, `carlos`]
+  },
+  luiz: {
+    texto:`olá luiz, amante do neto, ou qualquer um dos seus mil nomes, haha, bem vindo, mas saiba, aqui, é o inicio do fim, não um momento feliz, mas sim, o momento de voce decididr, quem você escolhe?? quem vivera com sua marca? quem ira presenciar o caminho que ainda não foi descoberto??`,
+    opcoes:[`Roberto`,`ayano`]
+  },
+   pancs: {
+    texto:`olá olá luan, QUER DIZER, pancs, ou qualquer um dos seus mil nomes, haha, bem vindo, mas saiba, aqui, é o inicio do fim, não um momento feliz, mas sim, o momento de voce decididr, quem você escolhe?? quem vivera com sua marca? quem ira presenciar o caminho que ainda não foi descoberto??`,
+    opcoes:[`leo`,`alex`]
+  },
+   luan: {
+    texto:`olá luan, calvo, ou qualquer um dos seus mil nomes, haha, bem vindo, mas saiba, aqui, é o inicio do fim, não um momento feliz, mas sim, o momento de voce decididr, quem você escolhe?? quem vivera com sua marca? quem ira presenciar o caminho que ainda não foi descoberto??`,
+    opcoes:[`gean`,`claudio`]
+  },
+   neto: {
+    texto:`olá ayit, neto, ou qualquer um dos seus mil nomes, haha, bem vindo, mas saiba, aqui, é o inicio do fim, não um momento feliz, mas sim, o momento de voce decididr, quem você escolhe?? quem vivera com sua marca? quem ira presenciar o caminho que ainda não foi descoberto??`,
+    opcoes:[`douglas`,`ayla`, `henrique`]
+  },
+
+};
+
+let estado = "inicio";
+let digitando = false;
+
+const textoEl = document.getElementById("texto");
+const entrada = document.getElementById("entrada");
+const opcoesEl = document.getElementById("opcoes");
+
+function escrever(texto, callback) {
+  digitando = true;
+  textoEl.textContent = "";
+  let i = 0;
+
+  const intervalo = setInterval(() => {
+    textoEl.textContent += texto[i];
+    i++;
+    if (i >= texto.length) {
+      clearInterval(intervalo);
+      digitando = false;
+      if (callback) callback();
+    }
+  }, 20);
+}
+
+function mostrarInput() {
+  entrada.value = "";
+  entrada.style.display = "block";
+  entrada.focus();
+}
+
+function esconderInput() {
+  entrada.style.display = "none";
+}
+
+function mostrarOpcoes(lista) {
+  opcoesEl.innerHTML = "";
+  opcoesEl.style.display = "flex";
+
+  lista.forEach(op => {
+    const btn = document.createElement("button");
+    btn.textContent = op;
+
+    btn.onclick = () => {
+      const botoes = document.querySelectorAll("#opcoes button");
+
+      botoes.forEach(b => {
+        if (b !== btn) {
+          corromperTexto(b, 700);
+        } else {
+          b.classList.add("escolhida");
+        }
+      });
+
+      setTimeout(() => {
+        opcoesEl.style.display = "none";
+        escrever(FINAL);
+      }, 1200);
+    };
+
+    opcoesEl.appendChild(btn);
+  });
+}
+
+
+
+function finalizar() {
+  opcoesEl.style.display = "none";
+  escrever(FINAL);
+}
+
+entrada.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || digitando) return;
+
+  const valor = entrada.value.trim().toLowerCase();
+  esconderInput();
+
+if (estado === "inicio" && fluxo[valor])  {
+    estado = valor;
+    escrever(fluxo[estado].texto, () => {
+      mostrarOpcoes(fluxo[estado].opcoes);
+    });
+  } else {
+    escrever("resposta rejeitada.\ntente novamente.", mostrarInput);
+  }
+});
+
+// inicial
+escrever(fluxo.inicio.texto, mostrarInput);
+function corromperTexto(elemento, duracao = 600) {
+  const chars = "█▓▒░@#%&*!?/<>+=";
+  const original = elemento.textContent;
+  let intervalos = 0;
+
+  const intervalo = setInterval(() => {
+    elemento.textContent = original
+      .split("")
+      .map(c => (Math.random() > 0.5 ? chars[Math.floor(Math.random() * chars.length)] : c))
+      .join("");
+
+    intervalos++;
+    if (intervalos * 80 > duracao) {
+      clearInterval(intervalo);
+      elemento.classList.add("corrompendo");
+    }
+  }, 80);
+}
+
+</script>
+
+</body>
+</html>
